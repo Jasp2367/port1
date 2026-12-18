@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaspreet Singh — Game Developer &amp; 3D Artist</title>
+  <meta name="description" content="Personal portfolio of Jaspreet Singh — Game Developer, 3D Artist, and Creative Technologist specializing in Blender, Godot, Python, Web, and AI-driven projects." />
+
+  <!-- Typography: Space Grotesk, Plus Jakarta Sans, JetBrains Mono (with system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Restore saved theme & enable progressive reveal animations before first paint -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-enabled');
+      try {
+        var saved = localStorage.getItem('js-studio-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Relative path works on both username.github.io and username.github.io/repo-name/ -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Interactive 3D Rotating Planet & Studio Backdrop (WebGL Three.js + Native 2D Canvas 3D Fallback) -->
+  <canvas id="studio-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Studio Grid, Film Grain & Ambient Studio Glows -->
+  <div class="studio-grid" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navbar with Sliding Active Pill & Theme Switch -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand" aria-label="Jaspreet Singh Home">
+        <span class="brand-dot"></span>
+        <span class="brand-text">JS<span class="brand-muted">.studio</span></span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <div class="nav-pill" id="nav-pill" aria-hidden="true"></div>
+        <a href="#hero" class="nav-link active" data-section="hero">Overview</a>
+        <a href="#profile" class="nav-link" data-section="profile">Profile</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-switch"
+          id="theme-switch"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to light mode"
+          title="Toggle dark / light theme"
+        >
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </span>
+        </button>
+
+        <a href="#contact" class="nav-cta magnetic" data-strength="0.22">
+          <span>Get in touch</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#hero" class="mobile-link">Overview</a>
+      <a href="#profile" class="mobile-link">Profile</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="container hero-container">
+        <div class="hero-eyebrow reveal-fade" style="--delay: 0.08s">
+          <span class="status-pulse"></span>
+          <span class="mono-label">AVAILABLE FOR GAME DEV &amp; 3D PROJECTS</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner" style="--delay: 0.14s">Jaspreet Singh</span></span>
+          <span class="line-mask"><span class="line-inner gradient-text" style="--delay: 0.24s">Game Developer</span></span>
+          <span class="line-mask"><span class="line-inner" style="--delay: 0.34s">&amp; 3D Artist.</span></span>
+        </h1>
+
+        <p class="hero-subtitle reveal-fade" style="--delay: 0.46s">
+          Building game-ready 3D assets in <strong>Blender</strong>, interactive worlds in <strong>Godot</strong>,
+          and modern experiences across <strong>Python, Web &amp; AI-driven workflows</strong>.
+        </p>
+
+        <div class="hero-actions reveal-fade" style="--delay: 0.56s">
+          <a href="#experience" class="btn btn-primary magnetic" data-strength="0.25">
+            <span>Explore Experience</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-glass magnetic copy-trigger" data-copy="jaspreet3083@gmail.com" data-label="Email" data-strength="0.25">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>jaspreet3083@gmail.com</span>
+          </button>
+        </div>
+
+        <div class="hero-metrics reveal-fade" style="--delay: 0.68s">
+          <div class="metric-chip">
+            <span class="metric-value">Blender &amp; Godot</span>
+            <span class="metric-caption">Core 3D &amp; Game Pipeline</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-chip">
+            <span class="metric-value">BSc Computer Systems</span>
+            <span class="metric-caption">Riga Technical University</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-chip">
+            <span class="metric-value">Sketchfab &amp; Fiverr</span>
+            <span class="metric-caption">Published 3D &amp; Web Work</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#profile" class="scroll-cue" aria-label="Scroll to Profile">
+        <span class="mono-label">SCROLL</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- PROFILE BENTO SECTION -->
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-label">01 / PROFILE</span>
+          <h2 class="section-title">Crafting distinctive 2D &amp; 3D game worlds.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Main Bio Card -->
+          <article class="bento-card bento-card--wide spotlight-card tilt-card reveal-up" style="--delay: 0.05s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-badge mono-label">ABOUT ME</div>
+            <h3 class="card-heading">Engineering meets visual art</h3>
+            <p class="card-body">
+              Game developer and 3D artist with a <strong>BSc in Computer Systems</strong> from
+              <strong>Riga Technical University</strong>. I build game-ready 3D assets in Blender and develop
+              games in Godot, with Python and web skills alongside. I also have experience with
+              <strong>Claude Code</strong> and <strong>AI-driven projects</strong>. I enjoy creating game
+              environments with distinctive art styles, in both 2D and 3D.
+            </p>
+            <div class="pill-row">
+              <span class="tech-pill">Game-Ready 3D</span>
+              <span class="tech-pill">Distinctive Art Styles</span>
+              <span class="tech-pill">2D &amp; 3D Environments</span>
+              <span class="tech-pill">AI-Assisted Dev</span>
+            </div>
+          </article>
+
+          <!-- Focus Pillar: 3D Art -->
+          <article class="bento-card spotlight-card tilt-card reveal-up" style="--delay: 0.12s" data-modal-id="pillar-3d">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+            </div>
+            <h3 class="card-heading">3D Asset Pipeline</h3>
+            <p class="card-body">
+              Full Blender workflow from modelling and UV mapping to texturing, lighting, cameras, rigging, and animation.
+            </p>
+            <button type="button" class="card-link modal-trigger" data-modal="pillar-3d">
+              <span>Inspect workflow</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </button>
+          </article>
+
+          <!-- Focus Pillar: Game & Interactive -->
+          <article class="bento-card spotlight-card tilt-card reveal-up" style="--delay: 0.18s" data-modal-id="pillar-game">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="4" />
+                <path d="M6 12h4M8 10v4" />
+                <circle cx="15" cy="11" r="1" fill="currentColor" />
+                <circle cx="17" cy="13" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="card-heading">Game Dev &amp; 2D</h3>
+            <p class="card-body">
+              Interactive systems in Godot paired with hand-crafted 2D animation in Krita for stylized atmospheres.
+            </p>
+            <button type="button" class="card-link modal-trigger" data-modal="pillar-game">
+              <span>Inspect stack</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </button>
+          </article>
+
+          <!-- Focus Pillar: AI & Code -->
+          <article class="bento-card spotlight-card tilt-card reveal-up" style="--delay: 0.24s" data-modal-id="pillar-ai">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="card-heading">AI &amp; Engineering</h3>
+            <p class="card-body">
+              Rapid prototyping with Claude Code, AI-driven projects, Python, C/C++, and responsive front-end web builds.
+            </p>
+            <button type="button" class="card-link modal-trigger" data-modal="pillar-ai">
+              <span>Inspect tools</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-kicker mono-label">02 / CAPABILITIES</span>
+            <h2 class="section-title">Technical &amp; Creative Matrix</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="3d-game" role="tab" aria-selected="false">3D &amp; Game</button>
+            <button type="button" class="filter-btn" data-filter="code-ai" role="tab" aria-selected="false">Code &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="web-media" role="tab" aria-selected="false">Web &amp; Media</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- 3D Art -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="3d-game" style="--delay: 0.04s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">3D ART</span>
+              <span class="level-tag level-tag--high">Proficient</span>
+            </div>
+            <h3 class="skill-card-title">Blender Pipeline</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>Blender (Full 3D Suite)</span><span>Proficient</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="90"></div></div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">Modelling</span>
+              <span class="tech-pill">Texturing</span>
+              <span class="tech-pill">UV Mapping</span>
+              <span class="tech-pill">Lighting</span>
+              <span class="tech-pill">Cameras</span>
+              <span class="tech-pill">Rigging</span>
+              <span class="tech-pill">Animation</span>
+            </div>
+          </article>
+
+          <!-- Game Development & 2D -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="3d-game" style="--delay: 0.08s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">GAME DEV &amp; 2D</span>
+              <span class="level-tag level-tag--mid">Intermediate</span>
+            </div>
+            <h3 class="skill-card-title">Engines &amp; 2D Animation</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>Godot Engine</span><span>Intermediate</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="72"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>Krita 2D Animation</span><span>Intermediate</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="70"></div></div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">Godot</span>
+              <span class="tech-pill">Krita 2D</span>
+              <span class="tech-pill">Stylized Environments</span>
+            </div>
+          </article>
+
+          <!-- AI Development -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="code-ai" style="--delay: 0.12s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">AI DEVELOPMENT</span>
+              <span class="level-tag level-tag--accent">Active Focus</span>
+            </div>
+            <h3 class="skill-card-title">AI-Assisted Engineering</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>Claude Code (AI-assisted coding)</span><span>Applied</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="84"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>AI-Driven Projects</span><span>Applied</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="80"></div></div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">Claude Code</span>
+              <span class="tech-pill">AI Workflows</span>
+              <span class="tech-pill">Rapid Prototyping</span>
+            </div>
+          </article>
+
+          <!-- Programming -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="code-ai" style="--delay: 0.16s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">PROGRAMMING</span>
+              <span class="level-tag level-tag--high">Proficient</span>
+            </div>
+            <h3 class="skill-card-title">Languages &amp; Data</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>Python</span><span>Proficient</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="88"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>C / C++</span><span>Intermediate</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="68"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>Java &amp; SQL / Oracle</span><span>Basic</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="46"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="web-media" style="--delay: 0.20s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">WEB DEVELOPMENT</span>
+              <span class="level-tag level-tag--mid">Intermediate</span>
+            </div>
+            <h3 class="skill-card-title">Front-End Stack</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>HTML &amp; CSS</span><span>Intermediate</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="76"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>JavaScript</span><span>Intermediate</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="70"></div></div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">UI Design</span>
+            </div>
+          </article>
+
+          <!-- Media & Productivity -->
+          <article class="skill-card spotlight-card tilt-card reveal-up" data-category="web-media" style="--delay: 0.24s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="skill-card-head">
+              <span class="mono-label">MEDIA &amp; PRODUCTIVITY</span>
+              <span class="level-tag level-tag--high">Proficient</span>
+            </div>
+            <h3 class="skill-card-title">Post-Production &amp; Office</h3>
+            <div class="skill-meters">
+              <div class="meter-row">
+                <div class="meter-meta"><span>Excel, Word &amp; PowerPoint</span><span>Advanced</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="92"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>DaVinci Resolve Video Editing</span><span>Proficient</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="86"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-meta"><span>Photo Editing</span><span>Basic</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="45"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-label">03 / EXPERIENCE</span>
+          <h2 class="section-title">Independent &amp; Client Work</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card spotlight-card tilt-card reveal-up" style="--delay: 0.06s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date mono-label">JUNE 2024 — PRESENT</span>
+              <span class="timeline-location">Sketchfab · Online</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3>3D Asset Artist (Independent)</h3>
+                <span class="status-badge">Active</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Create game-ready 3D models, mainly firearms, designed specifically for use in first-person shooter (FPS) games.</li>
+                <li>Publish finished, optimized 3D assets directly on Sketchfab.</li>
+              </ul>
+              <div class="timeline-footer">
+                <div class="pill-row">
+                  <span class="tech-pill">Blender</span>
+                  <span class="tech-pill">FPS Firearms</span>
+                  <span class="tech-pill">UV &amp; Texturing</span>
+                  <span class="tech-pill">Sketchfab</span>
+                </div>
+                <button type="button" class="card-link modal-trigger" data-modal="exp-sketchfab">
+                  <span>Role details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-card spotlight-card tilt-card reveal-up" style="--delay: 0.14s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date mono-label">JULY 2023 — FEBRUARY 2024</span>
+              <span class="timeline-location">Fiverr · Online</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3>Freelance Front-End Designer</h3>
+                <span class="status-badge status-badge--muted">Freelance</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Designed websites and modern web interfaces for a diverse range of international clients.</li>
+                <li>Translated client requirements into clean, responsive layouts using HTML, CSS, and JavaScript.</li>
+              </ul>
+              <div class="timeline-footer">
+                <div class="pill-row">
+                  <span class="tech-pill">HTML / CSS</span>
+                  <span class="tech-pill">JavaScript</span>
+                  <span class="tech-pill">Web Interfaces</span>
+                  <span class="tech-pill">Fiverr</span>
+                </div>
+                <button type="button" class="card-link modal-trigger" data-modal="exp-fiverr">
+                  <span>Role details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & LANGUAGES SECTION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker mono-label">04 / BACKGROUND</span>
+          <h2 class="section-title">Education &amp; Languages</h2>
+        </div>
+
+        <div class="split-grid">
+          <!-- Education Column -->
+          <div class="edu-stack">
+            <article class="bento-card spotlight-card tilt-card reveal-up" style="--delay: 0.06s">
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="card-badge mono-label">UNIVERSITY DEGREE</div>
+              <h3 class="card-heading">BSc in Computer Systems (Computer Science)</h3>
+              <p class="edu-institution">Riga Technical University · Riga</p>
+              <p class="card-body">
+                Built a solid computer science foundation spanning software engineering, programming paradigms, databases, and systems architecture.
+              </p>
+            </article>
+
+            <article class="bento-card spotlight-card tilt-card reveal-up" style="--delay: 0.14s">
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="card-badge mono-label">SECONDARY EDUCATION</div>
+              <h3 class="card-heading">Senior Secondary (Classes 9–12)</h3>
+              <p class="edu-institution">Paragon Sr. Sec. School · Mohali</p>
+              <p class="card-body">
+                Completed senior secondary schooling prior to pursuing university studies in Computer Systems in Riga.
+              </p>
+            </article>
+          </div>
+
+          <!-- Languages Column -->
+          <article class="bento-card spotlight-card tilt-card languages-card reveal-up" style="--delay: 0.18s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-badge mono-label">MULTILINGUAL</div>
+            <h3 class="card-heading">Languages Spoken</h3>
+            <p class="card-body">Communicating across cultures with fluency in three languages and foundational knowledge in three European languages.</p>
+
+            <div class="lang-list">
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">Punjabi</span>
+                  <span class="lang-level">Native</span>
+                </div>
+                <div class="lang-dots" aria-label="5 out of 5">
+                  <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">English</span>
+                  <span class="lang-level">Advanced</span>
+                </div>
+                <div class="lang-dots" aria-label="4 out of 5">
+                  <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">Hindi</span>
+                  <span class="lang-level">Advanced</span>
+                </div>
+                <div class="lang-dots" aria-label="4 out of 5">
+                  <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">German</span>
+                  <span class="lang-level">Beginner</span>
+                </div>
+                <div class="lang-dots" aria-label="1 out of 5">
+                  <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">French</span>
+                  <span class="lang-level">Beginner</span>
+                </div>
+                <div class="lang-dots" aria-label="1 out of 5">
+                  <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-info">
+                  <span class="lang-name">Portuguese</span>
+                  <span class="lang-level">Beginner</span>
+                </div>
+                <div class="lang-dots" aria-label="1 out of 5">
+                  <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-panel spotlight-card reveal-up">
+          <div class="card-glow" aria-hidden="true"></div>
+          <span class="section-kicker mono-label">05 / CONTACT</span>
+          <h2 class="contact-title">Let's build something<br /><span class="gradient-text">visually unforgettable.</span></h2>
+          <p class="contact-subtitle">
+            Open to game development roles, 3D asset commissions, front-end interfaces, and AI-assisted creative projects.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-tile">
+              <span class="mono-label">EMAIL</span>
+              <a href="mailto:jaspreet3083@gmail.com" class="contact-value">jaspreet3083@gmail.com</a>
+              <button type="button" class="copy-chip copy-trigger" data-copy="jaspreet3083@gmail.com" data-label="Email">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy email</span>
+              </button>
+            </div>
+
+            <div class="contact-tile">
+              <span class="mono-label">PHONE</span>
+              <a href="tel:+351920531250" class="contact-value">+351 920 531 250</a>
+              <button type="button" class="copy-chip copy-trigger" data-copy="+351 920 531 250" data-label="Phone number">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy phone</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-cta-row">
+            <a href="mailto:jaspreet3083@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-primary magnetic" data-strength="0.22">
+              <span>Start a Conversation</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="current-year"></span> Jaspreet Singh. Crafted as an interactive creative studio.</p>
+      <a href="#hero" class="back-to-top mono-label">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- Scale-and-Blur Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="mono-label modal-kicker" id="modal-kicker">DETAIL</span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <ul class="modal-list" id="modal-list"></ul>
+      <div class="pill-row modal-tags" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <!-- Copy Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js with automatic backup CDN + built-in zero-dependency 2D Canvas 3D fallback in script.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
